@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecha Corp - Tech Stock Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Kodchasan:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Global Setup - Robot Mechanic Style */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* สีพื้นหลังคอนกรีตอุตสาหกรรม */
+            background-color: #2b2b2b;
+            color: #dcdcdc;
+            font-family: 'Kodchasan', sans-serif; /* ฟอนต์ไทยแบบอ่านง่ายแต่ทันสมัย */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* พื้นหลังลายแผ่นเหล็กกันลื่น */
+            background-image: 
+                linear-gradient(45deg, #252525 25%, transparent 25%), 
+                linear-gradient(-45deg, #252525 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #252525 75%),
+                linear-gradient(-45deg, transparent 75%, #252525 75%);
+            background-size: 10px 10px;
+        }
+
+        /* 2. Header - Control Console */
+        header {
+            background-color: #1a1a1a;
+            color: #ff9f43; /* สีส้ม Hazard Orange */
+            text-align: center;
+            padding: 25px 0;
+            border-bottom: 4px solid #333;
+            box-shadow: 0 4px 0 #000;
+            position: relative;
+        }
+
+        /* เพิ่มลายเส้นวงจรที่ Header */
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 2px;
+            background: repeating-linear-gradient(90deg, #ff9f43, #ff9f43 10px, transparent 10px, transparent 20px);
+        }
+
+        header h1 {
+            font-family: 'Share Tech Mono', monospace; /* ฟอนต์ดิจิทัล */
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(255, 159, 67, 0.7);
+        }
+
+        header p {
+            font-size: 14px;
+            color: #888;
+            font-weight: lighter;
+        }
+
+        /* 3. Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 50px 10px;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        /* 4. Mecha Card - Armor Plating Style */
+        .card {
+            background-color: #333; /* สีเหล็กเคลือบ */
+            border: 2px solid #444;
+            border-radius: 4px;
+            width: 270px;
+            padding: 20px;
+            text-align: center;
+            /* เงาแบบ Hard Shadow เหมือนแผ่นเหล็กซ้อนกัน */
+            box-shadow: 6px 6px 0px #1a1a1a;
+            transition: all 0.2s ease-in-out;
+            position: relative;
+        }
+
+        /* เพิ่มสลักเกลียวที่มุมการ์ด */
+        .card::before, .card::after {
+            content: '';
+            position: absolute;
+            width: 8px; height: 8px;
+            background: #555;
+            border-radius: 50%;
+            border: 1px solid #222;
+        }
+        .card::before { top: 8px; left: 8px; }
+        .card::after { top: 8px; right: 8px; }
+
+        .card:hover {
+            transform: translate(-3px, -3px);
+            border-color: #ff9f43;
+            box-shadow: 9px 9px 0px #1a1a1a, 0 0 15px rgba(255, 159, 67, 0.3);
+        }
+
+        /* กล่องโลโก้ - Maintenance Bay */
+        .logo-box {
+            background-color: #fff; /* พยาพยามรักษาพื้นหลังขาวเพื่อให้โลโก้เด่น */
+            border: 4px solid #1a1a1a;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* ใส่ลายแถบเตือนสีดำ-เหลือง ข้างในกล่องโลโก้ */
+        .logo-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(-45deg, #f1c40f, #f1c40f 10px, #1a1a1a 10px, #1a1a1a 20px);
+            opacity: 0.1;
+        }
+
+        .logo-box img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            position: relative; /* อยู่เหนือลายแถบเตือน */
+            filter: grayscale(20%); /* ปรับให้เข้ากับธีมมืดเล็กน้อย */
+        }
+
+        .card h3 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #aaa;
+            line-height: 1.6;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-top: 1px solid #444;
+            border-bottom: 1px solid #444;
+            padding: 5px 0;
+        }
+
+        /* 5. ปุ่ม Details - Activate Button */
+        .btn-info {
+            display: inline-block;
+            text-decoration: none;
+            color: #1a1a1a;
+            background-color: #ff9f43; /* ส้ม Hazard */
+            border: 2px solid #1a1a1a;
+            padding: 10px 25px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.1s;
+            box-shadow: 0 4px 0 #8e5a1e;
+        }
+
+        .btn-info:hover {
+            background-color: #ffb367;
+            transform: translateY(1px);
+            box-shadow: 0 3px 0 #8e5a1e;
+        }
+
+        .btn-info:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #8e5a1e;
+        }
+
+        /* 6. Footer - System Status */
+        .footer-strip {
+            background-color: #1a1a1a;
+            border-top: 2px solid #444;
+            padding: 15px 0;
+            text-align: center;
+            margin-top: 30px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .footer-strip p {
+            font-size: 12px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mecha Corp Stock Intel</h1>
+        <p>[ System Analysis: Global E-Commerce Sector ]</p>
+    </header>
+
+    <div class="main-content">
+        <div class="card-container">
+            
+            <div class="card">
+                <div class="logo-box">
+                    <img src="ali.png" alt="Alibaba Logo">
+                </div>
+                <h3>ALIBABA [BABA]</h3>
+                <p>หน่วยโฮลดิ้งข้ามชาติ: เชี่ยวชาญด้านระบบการค้าและเทคโนโลยีคลาวด์</p>
+                <a href="https://www.tradingview.com/symbols/NYSE-BABA/forecast/" target="_blank" class="btn-info">Detail</a>
+            </div>
+
+            <div class="card">
+                <div class="logo-box">
+                    <img src="ebay.png" alt="eBay Logo">
+                </div>
+                <h3>EBAY [EBAY]</h3>
+                <p>แพลตฟอร์มศูนย์กลาง: ผู้นำด้านการแลกเปลี่ยนคอมเมิร์ซระดับโกลบัล</p>
+                <a href="https://www.tradingview.com/symbols/NASDAQ-EBAY/forecast/" target="_blank" class="btn-info">Detail</a>
+            </div>
+
+            <div class="card">
+                <div class="logo-box">
+                    <img src="jd.png" alt="JD Logo">
+                </div>
+                <h3>JD.COM [JD]</h3>
+                <p>เครือข่ายจิงตง: แพลตฟอร์มอีคอมเมิร์ซและโลจิสติกส์ประสิทธิภาพสูง</p>
+                <a href="https://www.tradingview.com/symbols/NASDAQ-JD/forecast/" target="_blank" class="btn-info">Detail</a>
+            </div>
+
+            <div class="card">
+                <div class="logo-box">
+                    <img src="che.png" alt="Chewy Logo">
+                </div>
+                <h3>CHEWY [CHWY]</h3>
+                <p>หน่วยเสบียงชีวภาพ: จำหน่ายอาหารและผลิตภัณฑ์สำหรับหน่วยสี่ขา</p>
+                <a href="https://www.tradingview.com/symbols/NYSE-CHWY/forecast/" target="_blank" class="btn-info">Detail</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-strip">
+        <p> 2026 SUPHAKORN Yingcharoensomsuk</p>
+    </div>
+
+</body>
+</html>
